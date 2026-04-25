@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  db:
+    image: ankane/pgvector:v0.7.0  # Postgres with pgvector pre-installed
+    container_name: health_vault_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: health_vault
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: health_vault_backend
+    environment:
+      DATABASE_URL: postgresql://postgres:password@db:5432/health_vault
+      JWT_SECRET: ${JWT_SECRET:-dev-secret}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      AWS_S3_BUCKET: health-vault-docs
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+    ports:
+      - "5001:5001"
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: health_vault_frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:5001
+    ports:
+      - "3001:3001"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
