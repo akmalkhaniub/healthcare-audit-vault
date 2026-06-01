@@ -3,6 +3,8 @@
 > **Portfolio Project 3** — Targeting high-security healthcare & compliance roles  
 > Tech: Next.js · Node.js · TypeScript · PostgreSQL · pgvector · OpenAI · AWS S3 · Docker
 
+A secure, HIPAA-compliant document storage and clinical Q&A vault that implements Retrieval-Augmented Generation (RAG) using PostgreSQL and pgvector. It features role-based access control, S3 signed URLs, and immutable database-level audit logs to ensure patient data privacy and tamper-proof trace compliance.
+
 ---
 
 ## 🎯 What This Project Demonstrates
